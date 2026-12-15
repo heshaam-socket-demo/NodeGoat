@@ -2,7 +2,8 @@ FROM node:12-alpine
 ENV WORKDIR /usr/src/app/
 WORKDIR $WORKDIR
 COPY package*.json $WORKDIR
-RUN npm install --production --no-cache
+RUN npm install -g npm@8.19.4
+RUN npm ci --production --prefer-online
 
 FROM node:12-alpine
 ENV USER node
